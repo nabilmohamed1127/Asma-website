@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1b1025">
+  <title>Asma × Nabil | حكايتنا</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+    :root{--pink:#ff9fc8;--rose:#ff5f9e;--cream:#fff0f6;--purple:#24132f;--muted:#e8cddd}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#130d1c;color:#fff;font-family:'Cairo',sans-serif;overflow-x:hidden}
+    button{font:inherit;cursor:pointer}
+    .stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.65;animation:twinkle 3s infinite ease-in-out}
+    @keyframes twinkle{50%{opacity:.15;transform:scale(1.8)}}
+    .heart{position:absolute;bottom:-50px;color:#ff8fbd;opacity:0;animation:floatUp linear forwards}
+    @keyframes floatUp{10%{opacity:.7}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+    main{position:relative;z-index:1}
+    .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:32px 20px;position:relative;background:radial-gradient(ellipse at 50% 38%,#633252 0%,#29182f 42%,#130d1c 78%)}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,#130d1c);pointer-events:none}
+    .hero-inner{position:relative;z-index:1;max-width:760px}
+    .eyebrow{color:#ffd2e5;letter-spacing:4px;font-family:'Playfair Display',serif;font-size:13px}
+    h1{font-family:'Playfair Display','Cairo',serif;font-size:clamp(46px,10vw,92px);line-height:1.1;margin:18px 0;color:#fff;text-shadow:0 0 35px #ff8cbd88}
+    h1 span{color:var(--pink)}
+    .subtitle{font-size:clamp(16px,3vw,21px);color:#f6ddeb;line-height:2;margin:0 auto 26px}
+    .glow-heart{font-size:58px;display:inline-block;filter:drop-shadow(0 0 18px #ff5f9e);animation:beat 1.5s infinite}
+    @keyframes beat{50%{transform:scale(1.16)}}
+    .btn{border:1px solid #ffc2dc;background:linear-gradient(135deg,#ff8dbb,#bd4c88);color:#2b1024;padding:12px 25px;border-radius:999px;font-weight:800;box-shadow:0 8px 30px #ff5f9e44;transition:.25s}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #ff5f9e77}
+    .ghost{background:#ffffff10;color:#fff;border-color:#ffffff50}
+    .music{position:fixed;z-index:5;top:16px;left:16px;border:1px solid #ffffff40;background:#24132fdd;color:white;padding:10px 15px;border-radius:99px;backdrop-filter:blur(10px)}
+    section{padding:85px 20px;max-width:1000px;margin:auto}
+    .section-title{text-align:center;font-size:clamp(27px,5vw,42px);margin:0 0 12px;color:#ffd1e5}
+    .section-sub{text-align:center;color:#d9bed0;margin:0 auto 38px;line-height:1.9}
+    .letter{max-width:760px;margin:auto;padding:clamp(24px,5vw,48px);border:1px solid #ffb8d633;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 20px 70px #0005;position:relative}
+    .letter:before{content:"♡";position:absolute;top:15px;left:22px;color:#ff9fc8;font-size:30px}
+    .letter p{font-size:18px;line-height:2.2;color:#fff0f6;margin:0;white-space:pre-line}
+    .signature{color:var(--pink);font-family:'Playfair Display',serif;font-size:24px;text-align:left;margin-top:25px}
+    .counter-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:720px;margin:35px auto}
+    .counter{background:#ffffff0d;border:1px solid #ffb8d633;border-radius:20px;padding:20px 8px;text-align:center}
+    .counter strong{display:block;font-size:clamp(26px,6vw,42px);color:#ffb0d0;font-family:'Playfair Display',serif}
+    .counter span{font-size:13px;color:#e8cddd}
+    .memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .memory{min-height:210px;border:1px dashed #ffacd366;border-radius:22px;background:linear-gradient(145deg,#63325288,#25162f);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#f8dce9}
+    .memory b{font-size:36px;margin-bottom:8px}
+    .memory small{color:#dcbfd0;line-height:1.8}
+    .note{max-width:680px;margin:22px auto 0;color:#cbb5c7;text-align:center;font-size:13px;line-height:1.8}
+    .surprise{text-align:center;padding:35px 20px 100px}
+    .gift{font-size:62px;display:block;margin:10px auto 18px;animation:beat 2s infinite}
+    #secret{display:none;max-width:700px;margin:25px auto 0;padding:28px;border-radius:24px;background:#ffb4d31a;border:1px solid #ffb4d355;color:#fff0f6;font-size:19px;line-height:2}
+    footer{text-align:center;padding:25px;color:#bda7b9;border-top:1px solid #ffffff12;font-size:13px}
+    .fade{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+    .fade.show{opacity:1;transform:none}
+    @media(max-width:650px){section{padding:65px 17px}.counter-wrap{grid-template-columns:repeat(2,1fr)}.memory-grid{grid-template-columns:1fr}.memory{min-height:155px}.letter p{font-size:16px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div><div class="hearts" id="hearts"></div>
+  <button class="music" id="musicBtn" type="button">♫ شغّلي الموسيقى</button>
+  <main>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">A LITTLE WORLD, JUST FOR YOU</div>
+        <div class="glow-heart">♡</div>
+        <h1>ASMA <span>×</span> NABIL</h1>
+        <p class="subtitle">في وسط كل الحكايات…<br>إنتِ الحكاية اللي نفسي تفضل مكملة ❤️</p>
+        <button class="btn" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">افتحي رسالتك يا أسما ↓</button>
+      </div>
+    </header>
+
+    <section id="letter" class="fade">
+      <h2 class="section-title">كلام من قلبي ليكي 💌</h2>
+      <p class="section-sub">رسالة صغيرة… بس وراها مشاعر كتير</p>
+      <div class="letter">
+        <p>يا أسما،
+
+يمكن الكلام مش دايمًا بيعرف يوصف اللي جوانا، بس حبيت أعملك المكان الصغير ده عشان أقولك إن وجودك في حياتي حاجة غالية عندي.
+
+بحب ضحكتك، وتفاصيلك الصغيرة، وكل لحظة حلوة بتخلّي اليوم أحلى. نفسي أفضل سبب في ابتسامتك، وأكون دايمًا شخص تقدري تلاقي معاه الأمان والراحة.
+
+مش لازم كل يوم يكون مثالي… المهم نفضل نختار نفهم بعض، ونسمع بعض، ونصنع ذكريات حلوة سوا.
+
+إنتِ مميزة عندي، ودي طريقتي البسيطة عشان أفكّرك بده. ❤️</p>
+        <div class="signature">— Nabil ♡</div>
+      </div>
+    </section>
+
+    <section class="fade">
+      <h2 class="section-title">حكايتنا بدأت من هنا ⏳</h2>
+      <p class="section-sub">من 9 أغسطس 2026… وكل يوم فرصة لذكرى جديدة</p>
+      <div class="counter-wrap" aria-live="polite">
+        <div class="counter"><strong id="days">0</strong><span>يوم</span></div>
+        <div class="counter"><strong id="hours">00</strong><span>ساعة</span></div>
+        <div class="counter"><strong id="minutes">00</strong><span>دقيقة</span></div>
+        <div class="counter"><strong id="seconds">00</strong><span>ثانية</span></div>
+      </div>
+      <p class="note" id="counterNote">العداد بيحسب الوقت من التاريخ اللي اخترناه ❤️</p>
+    </section>
+
+    <section class="fade">
+      <h2 class="section-title">ركن الذكريات 🌷</h2>
+      <p class="section-sub">أماكن فاضية لصوركم ولحظاتكم المفضلة</p>
+      <div class="memory-grid">
+        <div class="memory">
+  <img src=images/photo1.png
+       alt="Our memory"
+       style="width:100%;height:220px;object-fit:cover;border-radius:15px;">
+  <strong> صورة الملكة بتاعتي❤️‍🩹</strong>
+  <div class="memory">
+  <img src="images/photo2.jpg"
+       alt="Our memory"
+       style="width:100%;height:220px;object-fit:cover;border-radius:15px;">
+
+  <strong> صورة عجلك👻</strong>
+</div>
+</div>
+        <div class="memory"><b>💗</b><strong>ذكرى مميزة</strong><small> ❤️‍🩹❤️‍🩹اول مرة قولتيلي بحبك وكل يوم هفضل فاكرها يا حبيبت قلبي </small></div>
+      </div>
+    </section>
+
+    <section class="surprise fade">
+      <h2 class="section-title">فيه حاجة مستخبية ليكي 🎁</h2>
+      <p class="section-sub">اضغطي على الهدية… دي ليكي إنتِ بس</p>
+      <span class="gift">🎁</span>
+      <button class="btn" id="surpriseBtn">افتحي المفاجأة ❤️</button>
+      <div id="secret">يا أسما، لو وصلتي لحد هنا فعايزك تعرفي إن الموقع ده اتعمل مخصوص عشانك، وكل تفصيلة فيه وراها فكرة واحدة: إنك تستاهلي حاجة حلوة. بحبك، وبتمنى نفضل نضحك ونفرح ونكبر بذكرياتنا سوا. — Nabil ❤️</div>
+    </section>
+  </main>
+  <footer>Made with love by Nabil, for Asma ♡</footer>
+
+<script>
+  // نجوم صغيرة في الخلفية
+  const stars = document.getElementById('stars');
+  for(let i=0;i<90;i++){
+    const s=document.createElement('i'); s.className='star';
+    s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*4)+'s'; s.style.opacity=(.2+Math.random()*.7);
+    stars.appendChild(s);
+  }
+  // قلوب عائمة
+  const hearts=document.getElementById('hearts');
+  function addHeart(){
+    const h=document.createElement('span'); h.className='heart';
+    h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];
+    h.style.left=Math.random()*100+'%'; h.style.fontSize=(14+Math.random()*22)+'px';
+    const duration=7+Math.random()*7; h.style.animationDuration=duration+'s';
+    hearts.appendChild(h); setTimeout(()=>h.remove(),duration*1000);
+  }
+  setInterval(addHeart,850);
+
+  // عداد منذ 9 أغسطس 2026
+  const startDate=new Date(2026,7,9,0,0,0);
+  function updateCounter(){
+    const now=new Date(); let diff=Math.max(0,now-startDate);
+    const totalSeconds=Math.floor(diff/1000);
+    document.getElementById('days').textContent=Math.floor(totalSeconds/86400);
+    document.getElementById('hours').textContent=String(Math.floor((totalSeconds%86400)/3600)).padStart(2,'0');
+    document.getElementById('minutes').textContent=String(Math.floor((totalSeconds%3600)/60)).padStart(2,'0');
+    document.getElementById('seconds').textContent=String(totalSeconds%60).padStart(2,'0');
+    document.getElementById('counterNote').textContent=now<startDate?'العداد هيبدأ يوم 9 أغسطس 2026 ❤️':'كل ثانية بتضيف ذكرى جديدة لحكايتكم ❤️';
+  }
+  updateCounter(); setInterval(updateCounter,1000);
+
+  // ظهور الأقسام تدريجيًا
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}});
+  },{threshold:.12});
+  document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+
+  // مفاجأة
+  document.getElementById('surpriseBtn').addEventListener('click',()=>{
+    const secret=document.getElementById('secret');
+    secret.style.display='block';
+    document.getElementById('surpriseBtn').textContent='بحبك يا أسما ❤️';
+    secret.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  // لحن هادئ أصلي مولّد محليًا بدون ملفات موسيقى خارجية
+  let audioCtx=null, playing=false, timer=null, noteIndex=0;
+  const melody=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];
+  function playNote(freq,when,duration,volume){
+    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type='sine'; osc.frequency.setValueAtTime(freq,when);
+    gain.gain.setValueAtTime(0,when);
+    gain.gain.linearRampToValueAtTime(volume,when+.08);
+    gain.gain.exponentialRampToValueAtTime(.001,when+duration);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(when); osc.stop(when+duration+.03);
+  }
+  function scheduleMusic(){
+    if(!playing)return;
+    const now=audioCtx.currentTime;
+    const f=melody[noteIndex%melody.length];
+    playNote(f,now,.85,.055);
+    playNote(f/2,now,.95,.025);
+    noteIndex++;
+    timer=setTimeout(scheduleMusic,650);
+  }
+  document.getElementById('musicBtn').addEventListener('click',async()=>{
+    const btn=document.getElementById('musicBtn');
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') await audioCtx.resume();
+    playing=!playing;
+    if(playing){scheduleMusic();btn.textContent='Ⅱ إيقاف الموسيقى'}
+    else{clearTimeout(timer);btn.textContent='♫ شغّلي الموسيقى'}
+  });
+</script>
+</body>
+</html>
